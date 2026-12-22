@@ -27,7 +27,7 @@ async def handle_private_message(update: Update, context: ContextTypes.DEFAULT_T
     uid = str(user.id)
     topic_id = data["user_to_topic"].get(uid)
     if topic_id is None:
-        title = f"{user_full_name} ({user.id})"[:128]
+        title = f"{user.full_name} ({user.id})"[:128]
         topic = await context.bot.create_forum_topic(chat_id=GROUP\_ID, name=title)
 
         topic\_id = topic.message\_thread\_id
